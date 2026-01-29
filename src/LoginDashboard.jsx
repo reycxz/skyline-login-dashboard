@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './LoginDashboard.css';
 
 // Reusable Input Component
@@ -41,8 +41,20 @@ const Card = ({ children, className = "" }) => {
 const LoginForm = ({ onLogin }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
   const [errors, setErrors] = useState({ email: '', password: '' });
   const [isLoading, setIsLoading] = useState(false);
+
+  // Load saved credentials on component mount using useEffect
+  useEffect(() => {
+    const savedEmail = localStorage.getItem('rememberedEmail');
+    const savedRememberMe = localStorage.getItem('rememberMe') === 'true';
+    
+    if (savedEmail && savedRememberMe) {
+      setEmail(savedEmail);
+      setRememberMe(true);
+    }
+  }, []); // Empty dependency array means this runs once on mount
 
   // Validation function using ES6 features
   const validateForm = () => {
@@ -83,6 +95,15 @@ const LoginForm = ({ onLogin }) => {
       setTimeout(() => {
         // Mock credentials for demonstration
         if (email === 'admin@skyline.com' && password === 'admin123') {
+          // Save or remove credentials based on Remember Me checkbox
+          if (rememberMe) {
+            localStorage.setItem('rememberedEmail', email);
+            localStorage.setItem('rememberMe', 'true');
+          } else {
+            localStorage.removeItem('rememberedEmail');
+            localStorage.removeItem('rememberMe');
+          }
+          
           onLogin({ email, name: 'Admin User' });
         } else {
           setErrors({ 
@@ -134,7 +155,11 @@ const LoginForm = ({ onLogin }) => {
 
         <div className="form-footer">
           <label className="checkbox-label">
-            <input type="checkbox" />
+            <input 
+              type="checkbox" 
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+            />
             <span>Remember me</span>
           </label>
           <a href="#" className="forgot-link">Forgot password?</a>
@@ -261,6 +286,13 @@ const LoginDashboard = () => {
 
   // Handle logout
   const handleLogout = () => {
+    // Clear remembered credentials if user logs out
+    const rememberMe = localStorage.getItem('rememberMe') === 'true';
+    if (!rememberMe) {
+      localStorage.removeItem('rememberedEmail');
+      localStorage.removeItem('rememberMe');
+    }
+    
     setIsLoggedIn(false);
     setUser(null);
   };
