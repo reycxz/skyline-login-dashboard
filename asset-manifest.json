@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/skyline-login-dashboard/static/css/main.7129eeb4.css",
+    "main.js": "/skyline-login-dashboard/static/js/main.3475c4eb.js",
+    "index.html": "/skyline-login-dashboard/index.html",
+    "main.7129eeb4.css.map": "/skyline-login-dashboard/static/css/main.7129eeb4.css.map",
+    "main.3475c4eb.js.map": "/skyline-login-dashboard/static/js/main.3475c4eb.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.7129eeb4.css",
+    "static/js/main.3475c4eb.js"
+  ]
+}
